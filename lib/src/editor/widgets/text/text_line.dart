@@ -6,7 +6,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../flutter_quill.dart';
 import '../../../common/utils/color.dart';
@@ -696,10 +695,6 @@ class _TextLineState extends State<TextLine> {
     return _linkRecognizers[segment];
   }
 
-  Future<void> _launchUrl(String url) async {
-    await launchUrl(Uri.parse(url));
-  }
-
   void _tapNodeLink(Node node) {
     final link = node.style.attributes[Attribute.link.key]!.value;
 
@@ -726,8 +721,9 @@ class _TextLineState extends State<TextLine> {
     final transformLink = widget.transformLink ?? _transformLink;
     link = transformLink(link);
 
-    final launchUrl = widget.onLaunchUrl ?? _launchUrl;
-    launchUrl(link);
+    // Sealbook: the editor never opens a link by itself. With no onLaunchUrl
+    // a tap on a link does nothing.
+    widget.onLaunchUrl?.call(link);
   }
 
   Future<void> _longPressLink(Node node) async {
