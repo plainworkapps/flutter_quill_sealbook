@@ -1,0 +1,23 @@
+name: quill_native_bridge_ios
+description: >-
+  Sealbook's replacement for the iOS implementation of quill_native_bridge. It
+  has no native code: every feature reports "not supported", so the editor
+  falls back to plain Flutter behaviour.
+version: 0.0.3
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  quill_native_bridge_platform_interface: ^0.0.1
+
+flutter:
+  plugin:
+    implements: quill_native_bridge
+    platforms:
+      ios:
+        dartPluginClass: QuillNativeBridgeIos
